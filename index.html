@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#6c63ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Saúde Pro">
+<meta name="description" content="Calculadoras corporais: TMB e % de gordura corporal">
+<title>Saúde Pro</title>
+<link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIlNhXHUwMGZhZGUgUHJvIiwgInNob3J0X25hbWUiOiAiU2FcdTAwZmFkZSBQcm8iLCAiZGVzY3JpcHRpb24iOiAiQ2FsY3VsYWRvcmFzIGNvcnBvcmFpczogVE1CIGUgJSBkZSBnb3JkdXJhIGNvcnBvcmFsIiwgInN0YXJ0X3VybCI6ICIuLyIsICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLCAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLCAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGQwZDFhIiwgInRoZW1lX2NvbG9yIjogIiM2YzYzZmYiLCAibGFuZyI6ICJwdC1CUiIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDE5MiAxOTInJTNFJTNDcmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzQwJyBmaWxsPSclMjM2YzYzZmYnLyUzRSUzQ3RleHQgeT0nMTMwJyB4PSczMCcgZm9udC1zaXplPScxMTAnJTNFJUYwJTlGJTkyJUFBJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn0sIHsic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCwlM0NzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgNTEyIDUxMiclM0UlM0NyZWN0IHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyByeD0nMTAwJyBmaWxsPSclMjM2YzYzZmYnLyUzRSUzQ3RleHQgeT0nMzcwJyB4PSc2MCcgZm9udC1zaXplPSczMjAnJTNFJUYwJTlGJTkyJUFBJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dLCAiY2F0ZWdvcmllcyI6IFsiaGVhbHRoIiwgImZpdG5lc3MiXX0=">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236c63ff'/%3E%3Ctext y='78' x='10' font-size='72'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E">
+<link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236c63ff'/%3E%3Ctext y='78' x='10' font-size='72'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --purple: #6c63ff;
+  --teal:   #00d4aa;
+  --pink:   #ff6b9d;
+  --dark:   #0d0d1a;
+  --card:   #16162a;
+  --card2:  #1e1e38;
+  --text:   #e8e8ff;
+  --sub:    #8888bb;
+  --radius: 20px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--dark)}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);display:flex;flex-direction:column;max-width:480px;margin:0 auto;}
+.header{background:linear-gradient(135deg,#1a0533 0%,#0d0d2b 100%);padding:52px 24px 20px;position:relative;overflow:hidden;flex-shrink:0;}
+.header::before{content:'';position:absolute;width:200px;height:200px;background:radial-gradient(circle,rgba(108,99,255,.35) 0%,transparent 70%);top:-60px;right:-40px;}
+.header::after{content:'';position:absolute;width:150px;height:150px;background:radial-gradient(circle,rgba(0,212,170,.2) 0%,transparent 70%);bottom:-40px;left:-20px;}
+.header-row{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.app-brand{display:flex;align-items:center;gap:10px}
+.brand-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--purple),var(--teal));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.brand-name{font-size:1.25rem;font-weight:800;letter-spacing:-.5px}
+.brand-sub{font-size:.7rem;color:var(--sub);margin-top:1px}
+.header-badge{background:rgba(108,99,255,.2);border:1px solid rgba(108,99,255,.4);border-radius:99px;padding:5px 12px;font-size:.72rem;color:var(--purple);font-weight:700}
+.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;padding:0;scroll-behavior:smooth}
+.scroll-area::-webkit-scrollbar{display:none}
+.bottom-nav{background:rgba(22,22,42,.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06);display:flex;padding:8px 0 calc(8px + var(--safe-bottom));flex-shrink:0;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer;transition:all .2s}
+.nav-item .nav-icon{font-size:1.4rem;transition:transform .2s}
+.nav-item .nav-label{font-size:.68rem;font-weight:600;color:var(--sub);transition:color .2s}
+.nav-item.active .nav-label{color:var(--purple)}
+.nav-item.active .nav-icon{transform:scale(1.1)}
+.nav-pip{width:4px;height:4px;border-radius:99px;background:var(--purple);margin-top:2px;opacity:0;transition:opacity .2s}
+.nav-item.active .nav-pip{opacity:1}
+.page{display:none;padding:20px 16px 24px;animation:pageIn .3s ease}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-head{margin-bottom:18px}
+.section-title{font-size:1.4rem;font-weight:800;letter-spacing:-.5px}
+.section-sub{font-size:.8rem;color:var(--sub);margin-top:3px}
+.accent{background:linear-gradient(90deg,var(--purple),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.05)}
+.card-label{font-size:.72rem;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.card-label span{width:20px;height:2px;background:var(--purple);border-radius:99px}
+.sex-toggle{display:flex;background:var(--dark);border-radius:12px;padding:4px;gap:4px;margin-bottom:4px}
+.sex-btn{flex:1;padding:10px;border-radius:9px;text-align:center;font-size:.85rem;font-weight:700;color:var(--sub);cursor:pointer;transition:all .25s;user-select:none}
+.sex-btn.active-m{background:linear-gradient(135deg,#3b5bdb,#6c63ff);color:#fff;box-shadow:0 4px 12px rgba(108,99,255,.4)}
+.sex-btn.active-f{background:linear-gradient(135deg,#c2185b,#ff6b9d);color:#fff;box-shadow:0 4px 12px rgba(255,107,157,.4)}
+.field{margin-bottom:14px}
+.field-label{font-size:.75rem;font-weight:600;color:var(--sub);margin-bottom:6px;display:flex;justify-content:space-between}
+.field-unit{color:var(--purple);font-weight:700}
+.input-wrap{position:relative}
+.input-wrap input{width:100%;padding:13px 16px;background:var(--dark);border:1.5px solid rgba(255,255,255,.07);border-radius:12px;color:var(--text);font-size:1rem;font-weight:500;outline:none;transition:all .2s;appearance:none;}
+.input-wrap input:focus{border-color:var(--purple);background:rgba(108,99,255,.07);box-shadow:0 0 0 3px rgba(108,99,255,.15);}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act-chip{background:var(--dark);border:1.5px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;cursor:pointer;transition:all .2s;user-select:none}
+.act-chip.sel{border-color:var(--teal);background:rgba(0,212,170,.08)}
+.act-chip .act-icon{font-size:1.2rem;margin-bottom:3px}
+.act-chip .act-name{font-size:.75rem;font-weight:700;color:var(--text)}
+.act-chip .act-desc{font-size:.65rem;color:var(--sub);margin-top:1px}
+.act-chip.sel .act-name{color:var(--teal)}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:1rem;font-weight:800;cursor:pointer;letter-spacing:.5px;position:relative;overflow:hidden;transition:transform .1s,box-shadow .2s;margin-top:4px;}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#4f46e5,#6c63ff,#818cf8);color:#fff;box-shadow:0 6px 20px rgba(108,99,255,.45)}
+.btn-teal{background:linear-gradient(135deg,#059669,#00d4aa,#34d399);color:#fff;box-shadow:0 6px 20px rgba(0,212,170,.4)}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:opacity .15s}
+.btn:active::after{opacity:1}
+.result-card{display:none;background:var(--card2);border-radius:var(--radius);border:1px solid rgba(108,99,255,.2);overflow:hidden;margin-top:14px;animation:pageIn .35s ease;}
+.result-card.show{display:block}
+.result-hero{background:linear-gradient(135deg,rgba(108,99,255,.15),rgba(0,212,170,.08));padding:24px;text-align:center;position:relative;}
+.result-hero-val{font-size:3.5rem;font-weight:900;line-height:1;letter-spacing:-2px}
+.result-hero-unit{font-size:.85rem;color:var(--sub);margin-top:4px}
+.result-hero-tag{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:99px;font-size:.78rem;font-weight:700}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.05)}
+.rg-item{background:var(--card2);padding:16px;text-align:center}
+.rg-val{font-size:1.3rem;font-weight:800}
+.rg-lbl{font-size:.68rem;color:var(--sub);margin-top:3px;line-height:1.3}
+.result-footer{padding:14px 16px;background:rgba(0,0,0,.2)}
+.rf-tip{font-size:.75rem;color:var(--sub);line-height:1.6;display:flex;gap:8px}
+.rf-tip-icon{font-size:1rem;flex-shrink:0}
+.igc-bar-section{padding:18px 20px}
+.igc-bar-title{font-size:.72rem;font-weight:700;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.igc-bar-track{height:10px;background:rgba(255,255,255,.07);border-radius:99px;position:relative;overflow:visible}
+.igc-bar-zones{display:flex;height:100%;border-radius:99px;overflow:hidden}
+.igc-zone{height:100%;transition:flex .4s}
+.igc-marker-wrap{position:absolute;top:-5px;transition:left .6s cubic-bezier(.34,1.56,.64,1)}
+.igc-marker{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5);transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
+.igc-marker-inner{width:10px;height:10px;border-radius:50%}
+.igc-zone-labels{display:flex;justify-content:space-between;margin-top:8px}
+.igc-zone-label{font-size:.62rem;color:var(--sub);flex:1;text-align:center}
+.measure-tip{background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.15);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.measure-tip-title{font-size:.75rem;font-weight:700;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.measure-list{list-style:none}
+.measure-list li{font-size:.75rem;color:var(--sub);line-height:1.7;padding-left:12px;position:relative}
+.measure-list li::before{content:'→';position:absolute;left:0;color:var(--teal)}
+.home-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.home-card{background:var(--card);border-radius:16px;padding:20px 16px;border:1px solid rgba(255,255,255,.05);cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.home-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s}
+.home-card:active{transform:scale(.97)}
+.home-card:active::before{opacity:1}
+.hc-tmb::before{background:linear-gradient(135deg,rgba(108,99,255,.15),transparent)}
+.hc-igc::before{background:linear-gradient(135deg,rgba(0,212,170,.15),transparent)}
+.hc-icon{font-size:2rem;margin-bottom:10px}
+.hc-title{font-size:.9rem;font-weight:800}
+.hc-sub{font-size:.72rem;color:var(--sub);margin-top:3px;line-height:1.4}
+.hc-arrow{position:absolute;top:14px;right:14px;font-size:.9rem;color:var(--sub)}
+.home-hero{background:linear-gradient(135deg,rgba(108,99,255,.12),rgba(0,212,170,.06));border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid rgba(108,99,255,.15)}
+.home-hero-title{font-size:1rem;font-weight:700;margin-bottom:4px}
+.home-hero-sub{font-size:.78rem;color:var(--sub);line-height:1.5}
+.home-hero-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pill{padding:4px 12px;border-radius:99px;font-size:.7rem;font-weight:700;background:rgba(108,99,255,.15);color:var(--purple);border:1px solid rgba(108,99,255,.2)}
+.pill.teal{background:rgba(0,212,170,.1);color:var(--teal);border-color:rgba(0,212,170,.2)}
+.c-purple{color:var(--purple)} .c-teal{color:var(--teal)} .c-pink{color:var(--pink)}
+.c-blue{color:#60a5fa} .c-green{color:#4ade80} .c-yellow{color:#fbbf24} .c-orange{color:#fb923c} .c-red{color:#f87171}
+.bg-purple{background:rgba(108,99,255,.15)}
+.divider{height:1px;background:rgba(255,255,255,.06);margin:16px 0}
+.disclaimer{text-align:center;font-size:.68rem;color:rgba(255,255,255,.2);padding:0 16px 24px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" style="position:fixed;inset:0;background:#0d0d1a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s">
+  <div style="width:88px;height:88px;background:linear-gradient(135deg,#6c63ff,#00d4aa);border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:22px;box-shadow:0 16px 48px rgba(108,99,255,.55)">💪</div>
+  <div style="font-size:1.8rem;font-weight:900;color:#e8e8ff;letter-spacing:-1px">Saúde <span style="background:linear-gradient(90deg,#6c63ff,#00d4aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Pro</span></div>
+  <div style="font-size:.8rem;color:#8888bb;margin-top:6px">Calculadoras corporais</div>
+  <div style="margin-top:36px;width:48px;height:4px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden">
+    <div id="splash-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#6c63ff,#00d4aa);border-radius:99px;transition:width 1.3s ease"></div>
+  </div>
+</div>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner" style="display:none;position:fixed;bottom:80px;left:12px;right:12px;background:#16162a;border:1px solid rgba(108,99,255,.3);border-radius:16px;padding:14px 16px;z-index:100;box-shadow:0 8px 32px rgba(0,0,0,.5)">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="font-size:2rem">💪</div>
+    <div style="flex:1">
+      <div style="font-size:.85rem;font-weight:700;color:#e8e8ff">Instalar Saúde Pro</div>
+      <div style="font-size:.72rem;color:#8888bb;margin-top:2px">Adicione à tela inicial para acesso rápido</div>
+    </div>
+    <button onclick="installApp()" style="background:linear-gradient(135deg,#4f46e5,#6c63ff);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:.78rem;font-weight:700;cursor:pointer">Instalar</button>
+    <button onclick="document.getElementById('install-banner').style.display='none'" style="background:none;border:none;color:#8888bb;cursor:pointer;font-size:1.2rem;padding:4px">✕</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-row">
+    <div class="app-brand">
+      <div class="brand-icon">💪</div>
+      <div>
+        <div class="brand-name">Saúde <span class="accent">Pro</span></div>
+        <div class="brand-sub">Calculadoras corporais</div>
+      </div>
+    </div>
+    <div class="header-badge">v2.0</div>
+  </div>
+</div>
+
+<div class="scroll-area">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="section-head" style="margin-top:4px">
+      <div class="section-title">Olá! 👋</div>
+      <div class="section-sub">Escolha uma calculadora para começar</div>
+    </div>
+    <div class="home-hero">
+      <div class="home-hero-title">🏥 Calculadoras de Saúde</div>
+      <div class="home-hero-sub">Baseado em fórmulas científicas validadas para análise corporal precisa.</div>
+      <div class="home-hero-pills">
+        <span class="pill">Mifflin-St Jeor</span>
+        <span class="pill teal">Fórmula Naval</span>
+        <span class="pill">ACE Reference</span>
+      </div>
+    </div>
+    <div class="home-cards">
+      <div class="home-card hc-tmb" onclick="goPage('page-tmb')">
+        <div class="hc-arrow">›</div>
+        <div class="hc-icon">🔥</div>
+        <div class="hc-title">Taxa Metabólica Basal</div>
+        <div class="hc-sub">Calorias em repouso e gasto diário</div>
+      </div>
+      <div class="home-card hc-igc" onclick="goPage('page-igc')">
+        <div class="hc-arrow">›</div>
+        <div class="hc-icon">📊</div>
+        <div class="hc-title">Gordura Corporal</div>
+        <div class="hc-sub">% de gordura pelo método naval</div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <div class="card">
+        <div class="card-label"><span></span>Como usar</div>
+        <ul class="measure-list" style="margin-left:4px">
+          <li>Selecione a calculadora desejada acima</li>
+          <li>Preencha seus dados com atenção</li>
+          <li>Toque em Calcular e veja os resultados</li>
+          <li>Use os resultados como referência com um profissional</li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">⚕️ Apenas informativo — não substitui avaliação médica</div>
+  </div>
+
+  <!-- TMB -->
+  <div class="page" id="page-tmb">
+    <div class="section-head">
+      <div class="section-title">🔥 <span class="accent">Taxa Metabólica</span></div>
+      <div class="section-sub">Fórmula Mifflin-St Jeor (mais precisa)</div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span></span>Dados pessoais</div>
+      <div class="field">
+        <div class="field-label">Sexo biológico</div>
+        <div class="sex-toggle">
+          <div class="sex-btn active-m" id="tmb-btn-m" onclick="setSex('tmb','M')">♂ Masculino</div>
+          <div class="sex-btn" id="tmb-btn-f" onclick="setSex('tmb','F')">♀ Feminino</div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Idade <span class="field-unit">anos</span></div>
+        <div class="input-wrap"><input type="number" id="tmb-age" placeholder="30" min="10" max="120" inputmode="numeric"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Peso <span class="field-unit">kg</span></div>
+        <div class="input-wrap"><input type="number" id="tmb-weight" placeholder="70.0" step="0.1" min="20" max="400" inputmode="decimal"></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <div class="field-label">Altura <span class="field-unit">cm</span></div>
+        <div class="input-wrap"><input type="number" id="tmb-height" placeholder="175" min="100" max="250" inputmode="numeric"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label"><span></span>Nível de atividade física</div>
+      <div class="activity-grid">
+        <div class="act-chip" data-val="1.2" onclick="selAct(this)"><div class="act-icon">🛋️</div><div class="act-name">Sedentário</div><div class="act-desc">Sem exercício</div></div>
+        <div class="act-chip sel" data-val="1.375" onclick="selAct(this)"><div class="act-icon">🚶</div><div class="act-name">Leve</div><div class="act-desc">1–3x por semana</div></div>
+        <div class="act-chip" data-val="1.55" onclick="selAct(this)"><div class="act-icon">🏋️</div><div class="act-name">Moderado</div><div class="act-desc">3–5x por semana</div></div>
+        <div class="act-chip" data-val="1.725" onclick="selAct(this)"><div class="act-icon">🏃</div><div class="act-name">Intenso</div><div class="act-desc">6–7x por semana</div></div>
+        <div class="act-chip" data-val="1.9" onclick="selAct(this)" style="grid-column:1/-1"><div class="act-icon">🏅</div><div class="act-name">Atleta / Trabalho físico</div><div class="act-desc">Muito intenso, diário</div></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcTMB()">⚡ Calcular TMB</button>
+    <div class="result-card" id="tmb-result">
+      <div class="result-hero">
+        <div style="font-size:.72rem;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Taxa Metabólica Basal</div>
+        <div class="result-hero-val c-purple" id="tmb-val-main">—</div>
+        <div class="result-hero-unit">kcal por dia em repouso</div>
+      </div>
+      <div class="result-grid">
+        <div class="rg-item"><div class="rg-val c-teal" id="r-tdee">—</div><div class="rg-lbl">kcal/dia<br>Gasto total (TDEE)</div></div>
+        <div class="rg-item"><div class="rg-val c-purple" id="r-maint">—</div><div class="rg-lbl">kcal/dia<br>Manutenção</div></div>
+        <div class="rg-item"><div class="rg-val c-green" id="r-cut">—</div><div class="rg-lbl">kcal/dia<br>Perder gordura</div></div>
+        <div class="rg-item"><div class="rg-val c-orange" id="r-bulk">—</div><div class="rg-lbl">kcal/dia<br>Ganhar massa</div></div>
+      </div>
+      <div class="divider" style="margin:0"></div>
+      <div style="padding:16px 20px">
+        <div class="igc-bar-title">Macronutrientes sugeridos (manutenção)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+          <div class="rg-item" style="border-radius:12px;background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.15)"><div class="rg-val c-purple" id="r-carb">—</div><div class="rg-lbl">g/dia<br>Carb</div></div>
+          <div class="rg-item" style="border-radius:12px;background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.15)"><div class="rg-val c-teal" id="r-prot">—</div><div class="rg-lbl">g/dia<br>Proteína</div></div>
+          <div class="rg-item" style="border-radius:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15)"><div class="rg-val c-yellow" id="r-fat">—</div><div class="rg-lbl">g/dia<br>Gordura</div></div>
+        </div>
+      </div>
+      <div class="result-footer"><div class="rf-tip"><span class="rf-tip-icon">💡</span><span id="tmb-tip">—</span></div></div>
+    </div>
+    <div class="disclaimer" style="padding-top:16px">⚕️ Apenas referência — consulte um nutricionista</div>
+  </div>
+
+  <!-- IGC -->
+  <div class="page" id="page-igc">
+    <div class="section-head">
+      <div class="section-title">📊 <span class="accent">Gordura Corporal</span></div>
+      <div class="section-sub">Método Naval dos EUA (US Navy Formula)</div>
+    </div>
+    <div class="measure-tip">
+      <div class="measure-tip-title">📏 Como medir corretamente</div>
+      <ul class="measure-list">
+        <li><b>Cintura:</b> na altura do umbigo, sem contrair</li>
+        <li><b>Pescoço:</b> abaixo da laringe, fita horizontal</li>
+        <li><b>Quadril ♀:</b> parte mais larga dos glúteos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label"><span></span>Dados</div>
+      <div class="field">
+        <div class="field-label">Sexo biológico</div>
+        <div class="sex-toggle">
+          <div class="sex-btn active-m" id="igc-btn-m" onclick="setSex('igc','M')">♂ Masculino</div>
+          <div class="sex-btn" id="igc-btn-f" onclick="setSex('igc','F')">♀ Feminino</div>
+        </div>
+      </div>
+      <div class="field"><div class="field-label">Altura <span class="field-unit">cm</span></div><div class="input-wrap"><input type="number" id="igc-height" placeholder="175" min="100" max="250" inputmode="numeric"></div></div>
+      <div class="field"><div class="field-label">Peso (opcional) <span class="field-unit">kg</span></div><div class="input-wrap"><input type="number" id="igc-weight" placeholder="70.0" step="0.1" inputmode="decimal"></div></div>
+      <div class="field"><div class="field-label">Cintura <span class="field-unit">cm</span></div><div class="input-wrap"><input type="number" id="igc-waist" placeholder="85" step="0.1" inputmode="decimal"></div></div>
+      <div class="field"><div class="field-label">Pescoço <span class="field-unit">cm</span></div><div class="input-wrap"><input type="number" id="igc-neck" placeholder="38" step="0.1" inputmode="decimal"></div></div>
+      <div class="field" id="igc-hip-field" style="display:none;margin-bottom:0"><div class="field-label">Quadril <span class="field-unit">cm</span></div><div class="input-wrap"><input type="number" id="igc-hip" placeholder="95" step="0.1" inputmode="decimal"></div></div>
+    </div>
+    <button class="btn btn-teal" onclick="calcIGC()">📊 Calcular % Gordura</button>
+    <div class="result-card" id="igc-result" style="border-color:rgba(0,212,170,.2)">
+      <div class="result-hero" style="background:linear-gradient(135deg,rgba(0,212,170,.12),rgba(59,130,246,.06))">
+        <div style="font-size:.72rem;color:var(--sub);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Percentual de Gordura</div>
+        <div class="result-hero-val c-teal" id="igc-val-main">—</div>
+        <div class="result-hero-unit">% de gordura corporal</div>
+        <div class="result-hero-tag" id="igc-class-tag">—</div>
+      </div>
+      <div class="igc-bar-section">
+        <div class="igc-bar-title">Zona de referência</div>
+        <div class="igc-bar-track">
+          <div class="igc-bar-zones" id="igc-zones"></div>
+          <div class="igc-marker-wrap" id="igc-marker-wrap" style="left:0%">
+            <div class="igc-marker"><div class="igc-marker-inner" id="igc-marker-inner"></div></div>
+          </div>
+        </div>
+        <div class="igc-zone-labels">
+          <span class="igc-zone-label">Essencial</span><span class="igc-zone-label">Atleta</span><span class="igc-zone-label">Fit</span><span class="igc-zone-label">Normal</span><span class="igc-zone-label">Obeso</span>
+        </div>
+      </div>
+      <div class="divider" style="margin:0"></div>
+      <div class="result-grid">
+        <div class="rg-item"><div class="rg-val c-teal" id="igc-lean">—</div><div class="rg-lbl">Massa magra</div></div>
+        <div class="rg-item"><div class="rg-val c-orange" id="igc-fat-kg">—</div><div class="rg-lbl">Gordura total</div></div>
+      </div>
+      <div class="result-footer"><div class="rf-tip"><span class="rf-tip-icon">📋</span><span id="igc-ref-text">—</span></div></div>
+    </div>
+    <div class="disclaimer" style="padding-top:16px">⚕️ Apenas referência — consulte um profissional de saúde</div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="goPage('page-home')"><span class="nav-icon">🏠</span><span class="nav-label">Início</span><div class="nav-pip"></div></div>
+  <div class="nav-item" id="nav-tmb" onclick="goPage('page-tmb')"><span class="nav-icon">🔥</span><span class="nav-label">TMB</span><div class="nav-pip"></div></div>
+  <div class="nav-item" id="nav-igc" onclick="goPage('page-igc')"><span class="nav-icon">📊</span><span class="nav-label">Gordura</span><div class="nav-pip"></div></div>
+</nav>
+
+<script>
+let tmbSex='M',igcSex='M',actVal=1.375;
+const pages=['page-home','page-tmb','page-igc'];
+const navIds=['nav-home','nav-tmb','nav-igc'];
+
+function goPage(id){
+  pages.forEach((p,i)=>{
+    document.getElementById(p).classList.toggle('active',p===id);
+    document.getElementById(navIds[i]).classList.toggle('active',navIds[i]==='nav-'+id.replace('page-',''));
+  });
+  document.querySelector('.scroll-area').scrollTop=0;
+}
+function setSex(calc,sex){
+  if(calc==='tmb'){
+    tmbSex=sex;
+    document.getElementById('tmb-btn-m').className='sex-btn'+(sex==='M'?' active-m':'');
+    document.getElementById('tmb-btn-f').className='sex-btn'+(sex==='F'?' active-f':'');
+  }else{
+    igcSex=sex;
+    document.getElementById('igc-btn-m').className='sex-btn'+(sex==='M'?' active-m':'');
+    document.getElementById('igc-btn-f').className='sex-btn'+(sex==='F'?' active-f':'');
+    document.getElementById('igc-hip-field').style.display=sex==='F'?'block':'none';
+  }
+}
+function selAct(el){
+  document.querySelectorAll('.act-chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  actVal=parseFloat(el.dataset.val);
+}
+function calcTMB(){
+  const age=parseFloat(document.getElementById('tmb-age').value);
+  const w=parseFloat(document.getElementById('tmb-weight').value);
+  const h=parseFloat(document.getElementById('tmb-height').value);
+  if(!age||!w||!h){alert('Por favor, preencha todos os campos obrigatórios!');return;}
+  const tmb=tmbSex==='M'?(10*w+6.25*h-5*age+5):(10*w+6.25*h-5*age-161);
+  const tdee=tmb*actVal,cut=tdee-500,bulk=tdee+300;
+  const carb=Math.round(tdee*.50/4),prot=Math.round(tdee*.25/4),fat=Math.round(tdee*.25/9);
+  set('tmb-val-main',Math.round(tmb));
+  set('r-tdee',Math.round(tdee));set('r-maint',Math.round(tdee));
+  set('r-cut',Math.round(cut));set('r-bulk',Math.round(bulk));
+  set('r-carb',carb);set('r-prot',prot);set('r-fat',fat);
+  const act=actVal<=1.2?'sedentário':actVal<=1.375?'levemente ativo':actVal<=1.55?'moderadamente ativo':'muito ativo';
+  set('tmb-tip','Com seu perfil '+act+', você precisa de ~'+Math.round(tdee)+' kcal/dia para manter o peso. Um déficit de 500 kcal/dia resulta em ~0,5 kg de gordura perdida por semana.');
+  show('tmb-result');
+}
+const aceZones={
+  M:[{label:'Essencial',max:5,color:'#60a5fa'},{label:'Atleta',max:13,color:'#4ade80'},{label:'Boa Forma',max:17,color:'#34d399'},{label:'Normal',max:24,color:'#fbbf24'},{label:'Obeso',max:50,color:'#f87171'}],
+  F:[{label:'Essencial',max:13,color:'#a78bfa'},{label:'Atleta',max:20,color:'#4ade80'},{label:'Boa Forma',max:24,color:'#34d399'},{label:'Normal',max:31,color:'#fbbf24'},{label:'Obeso',max:55,color:'#f87171'}]
+};
+const aceText={
+  M:'ACE: Essencial 2–5% · Atleta 6–13% · Boa Forma 14–17% · Normal 18–24% · Obeso ≥25%',
+  F:'ACE: Essencial 10–13% · Atleta 14–20% · Boa Forma 21–24% · Normal 25–31% · Obeso ≥32%'
+};
+function calcIGC(){
+  const h=parseFloat(document.getElementById('igc-height').value);
+  const waist=parseFloat(document.getElementById('igc-waist').value);
+  const neck=parseFloat(document.getElementById('igc-neck').value);
+  const hip=parseFloat(document.getElementById('igc-hip').value)||0;
+  const wkg=parseFloat(document.getElementById('igc-weight').value)||0;
+  if(!h||!waist||!neck){alert('Por favor, preencha todos os campos obrigatórios!');return;}
+  if(igcSex==='F'&&!hip){alert('Informe a circunferência do quadril!');return;}
+  if(waist<=neck){alert('A cintura deve ser maior que o pescoço!');return;}
+  let bf;
+  if(igcSex==='M'){bf=495/(1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h))-450;}
+  else{if(waist+hip<=neck){alert('Valores inválidos!');return;}bf=495/(1.29579-0.35004*Math.log10(waist+hip-neck)+0.22100*Math.log10(h))-450;}
+  bf=Math.max(1,Math.min(bf,60));
+  const zones=aceZones[igcSex];
+  let cls=zones[zones.length-1];
+  for(const z of zones){if(bf<=z.max){cls=z;break;}}
+  set('igc-val-main',bf.toFixed(1));
+  const tag=document.getElementById('igc-class-tag');
+  tag.textContent=cls.label;tag.style.background=cls.color+'22';tag.style.color=cls.color;tag.style.border='1px solid '+cls.color+'55';
+  const total=zones[zones.length-1].max;
+  let zhtml='',prev=0;
+  zones.forEach(z=>{const w=((z.max-prev)/total*100).toFixed(1);zhtml+=`<div class="igc-zone" style="width:${w}%;background:${z.color}22;border-right:1px solid rgba(0,0,0,.3)"></div>`;prev=z.max;});
+  document.getElementById('igc-zones').innerHTML=zhtml;
+  const pct=Math.min(98,Math.max(1,(bf/total)*100));
+  document.getElementById('igc-marker-wrap').style.left=pct+'%';
+  document.getElementById('igc-marker-inner').style.background=cls.color;
+  if(wkg>0){const fatKg=(bf/100)*wkg,leanKg=wkg-fatKg;set('igc-lean',leanKg.toFixed(1)+' kg');set('igc-fat-kg',fatKg.toFixed(1)+' kg');}
+  else{set('igc-lean','—');set('igc-fat-kg','—');}
+  set('igc-ref-text',aceText[igcSex]);
+  show('igc-result');
+}
+function set(id,v){document.getElementById(id).textContent=v;}
+function show(id){const el=document.getElementById(id);el.classList.add('show');setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),100);}
+
+// SPLASH
+window.addEventListener('load',()=>{
+  const bar=document.getElementById('splash-bar');
+  setTimeout(()=>{bar.style.width='100%';},50);
+  setTimeout(()=>{const s=document.getElementById('splash');s.style.opacity='0';setTimeout(()=>s.style.display='none',500);},1600);
+});
+
+// PWA INSTALL
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;setTimeout(()=>{document.getElementById('install-banner').style.display='block';},4000);});
+function installApp(){document.getElementById('install-banner').style.display='none';if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}}
+window.addEventListener('appinstalled',()=>{document.getElementById('install-banner').style.display='none';});
+
+// SERVICE WORKER via Blob (sem arquivo externo)
+(function(){
+  if(!('serviceWorker' in navigator))return;
+  const sw="const CACHE='saude-pro-v2';const ASSETS=['./'];self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});";
+  const url=URL.createObjectURL(new Blob([sw],{type:'text/javascript'}));
+  navigator.serviceWorker.register(url).catch(()=>{});
+})();
+</script>
+</body>
+</html>
